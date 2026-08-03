@@ -92,107 +92,108 @@ export default function BooksPage() {
   };
 
   const statusFilterOptions = [
-    { label: "ALL STATUSES", value: "" },
-    ...BOOK_STATUS_OPTIONS.map((s) => ({ label: s.label.toUpperCase(), value: s.value })),
+    { label: "All Statuses", value: "" },
+    ...BOOK_STATUS_OPTIONS.map((s) => ({ label: s.label, value: s.value })),
   ];
 
   const shelfFilterOptions = [
-    { label: "ALL SHELVES", value: "" },
-    { label: "UNASSIGNED (NO SHELF)", value: "none" },
-    ...shelves.map((s) => ({ label: s.name.toUpperCase(), value: s._id })),
+    { label: "All Collections", value: "" },
+    { label: "Unassigned", value: "none" },
+    ...shelves.map((s) => ({ label: s.name, value: s._id })),
   ];
 
   const sortFilterOptions = [
-    { label: "SORT: NEWEST FIRST", value: "newest" },
-    { label: "SORT: OLDEST FIRST", value: "oldest" },
+    { label: "Sort: Newest", value: "newest" },
+    { label: "Sort: Oldest", value: "oldest" },
   ];
 
   return (
-    <div className="space-y-16 mt-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#1a1a1a] pb-6">
-        <div>
-          <h1 className="text-5xl md:text-7xl font-serif tracking-tight text-[#1a1a1a]">
-            Library
-          </h1>
-          <p className="text-lg md:text-xl text-gray-500 mt-4 max-w-lg font-light tracking-wide leading-relaxed">
-            The complete index of your literary collection.
-          </p>
-        </div>
-        <div className="flex items-center gap-6 text-sm uppercase tracking-widest font-semibold pb-2">
+    <div className="space-y-12 mt-6">
+      {/* Header */}
+      <div className="flex flex-col gap-6 pb-8 border-b border-[#1a1a1a]/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span className="text-[10px] uppercase tracking-widest text-[#7D1920] font-semibold mb-1 block">Index</span>
+            <h1 className="text-5xl md:text-6xl font-serif font-light tracking-tight text-[#1a1a1a]">
+              Library
+            </h1>
+          </div>
           <button
             onClick={() => {
               setEditingBook(null);
               setIsBookModalOpen(true);
             }}
-            className="text-[#1a1a1a] border-b border-[#1a1a1a] pb-0.5 hover:opacity-70 transition-opacity"
+            className="self-start md:self-auto px-5 py-2.5 bg-[#1a1a1a] text-[#f5efea] hover:bg-[#7D1920] text-xs uppercase tracking-widest font-semibold transition-all duration-300 cursor-pointer"
           >
             + Add Book
           </button>
         </div>
-      </div>
 
-      <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        <Input
-          placeholder="Search by title or author..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="bg-transparent border-b border-[#1a1a1a]/20 border-0 border-b-2 rounded-none focus:ring-0 focus:border-[#1a1a1a] px-0"
-        />
-
-        <Select
-          options={statusFilterOptions}
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
-          className="bg-transparent border-b border-[#1a1a1a]/20 border-0 border-b-2 rounded-none focus:ring-0 focus:border-[#1a1a1a] px-0"
-        />
-
-        <Select
-          options={shelfFilterOptions}
-          value={shelfId}
-          onChange={(e) => setShelfId(e.target.value)}
-          className="bg-transparent border-b border-[#1a1a1a]/20 border-0 border-b-2 rounded-none focus:ring-0 focus:border-[#1a1a1a] px-0"
-        />
-
-        <Select
-          options={sortFilterOptions}
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          className="bg-transparent border-b border-[#1a1a1a]/20 border-0 border-b-2 rounded-none focus:ring-0 focus:border-[#1a1a1a] px-0"
-        />
+        {/* Filter Bar Toolbar */}
+        <div className="w-full bg-white/40 border border-[#1a1a1a]/10 p-3 sm:p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-3 sm:gap-4 items-center">
+          <div className="md:col-span-4">
+            <Input
+              placeholder="Search title or author..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="bg-transparent border-0 border-b border-[#1a1a1a]/20 focus:border-[#1a1a1a] px-1 py-1.5 font-serif text-sm text-[#1a1a1a]"
+            />
+          </div>
+          <div className="md:col-span-3">
+            <Select
+              options={statusFilterOptions}
+              value={status}
+              onChange={(e) => setStatus(e.target.value)}
+              className="bg-transparent border-0 border-b border-[#1a1a1a]/20 focus:border-[#1a1a1a] px-1 py-1.5 font-serif text-sm text-[#1a1a1a]"
+            />
+          </div>
+          <div className="md:col-span-3">
+            <Select
+              options={shelfFilterOptions}
+              value={shelfId}
+              onChange={(e) => setShelfId(e.target.value)}
+              className="bg-transparent border-0 border-b border-[#1a1a1a]/20 focus:border-[#1a1a1a] px-1 py-1.5 font-serif text-sm text-[#1a1a1a]"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <Select
+              options={sortFilterOptions}
+              value={sort}
+              onChange={(e) => setSort(e.target.value)}
+              className="bg-transparent border-0 border-b border-[#1a1a1a]/20 focus:border-[#1a1a1a] px-1 py-1.5 font-serif text-sm text-[#1a1a1a]"
+            />
+          </div>
+        </div>
       </div>
 
       {isLoading ? (
-        <div className="animate-pulse space-y-12 mt-12">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-12">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="w-full aspect-[2.8/4] bg-[#1a1a1a]/5" />
-            ))}
-          </div>
-        </div>
-      ) : books.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-12 pt-8 border-t border-[#1a1a1a]/10">
-          {books.map((book) => (
-            <BookCard
-              key={book._id}
-              book={book}
-            />
+        <div className="animate-pulse grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-12">
+          {[1, 2, 3, 4, 5].map((i) => (
+            <div key={i} className="w-full aspect-[2.8/4] bg-[#1a1a1a]/5" />
           ))}
         </div>
+      ) : books.length > 0 ? (
+        <>
+          <p className="text-[10px] uppercase tracking-widest text-gray-400 font-semibold -mt-4">
+            {books.length} {books.length === 1 ? "Edition" : "Editions"}
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-12">
+            {books.map((book) => (
+              <BookCard key={book._id} book={book} />
+            ))}
+          </div>
+        </>
       ) : (
-        <div className="py-24 flex flex-col items-center justify-center text-center border-t border-[#1a1a1a]/10">
+        <div className="py-24 flex flex-col items-center justify-center text-center bg-white/20 border border-dashed border-[#1a1a1a]/10">
           <p className="text-gray-400 text-lg font-light mb-6 font-serif italic">
             {search || status || shelfId
-              ? "No editions found matching your criteria. Try resetting your active search or filters."
+              ? "No editions found matching your criteria."
               : "Your library is currently empty."}
           </p>
           {(search || status || shelfId) && (
             <button
-              onClick={() => {
-                setSearch("");
-                setStatus("");
-                setShelfId("");
-              }}
-              className="text-sm uppercase tracking-widest text-[#1a1a1a] font-semibold border-b border-[#1a1a1a] pb-1 mt-6 hover:opacity-70"
+              onClick={() => { setSearch(""); setStatus(""); setShelfId(""); }}
+              className="text-xs uppercase tracking-widest text-[#1a1a1a] font-semibold border-b border-[#1a1a1a] pb-1 hover:opacity-70 transition-opacity"
             >
               Reset Filters
             </button>

@@ -104,9 +104,9 @@ export const ShelfFormModal: React.FC<ShelfFormModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={initialData ? "EDIT SHELF" : "CREATE NEW SHELF"}
+      title={initialData ? "Edit Collection" : "Create Collection"}
     >
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6 font-serif">
         {apiError && (
           <div className="border-l-2 border-red-700 bg-red-50 p-4 text-sm text-red-700 font-medium">
             {apiError}
@@ -114,7 +114,7 @@ export const ShelfFormModal: React.FC<ShelfFormModalProps> = ({
         )}
 
         <Input
-          label="Shelf Name"
+          label="Collection Name"
           placeholder="e.g. Classics, Sci-Fi, Work Reads"
           value={formData.name}
           onChange={(e) => handleChange("name", e.target.value)}
@@ -122,51 +122,59 @@ export const ShelfFormModal: React.FC<ShelfFormModalProps> = ({
         />
 
         <div>
-          <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-2">
+          <label className="block text-[10px] font-serif font-semibold uppercase tracking-widest text-gray-500 mb-2">
             Description (Optional)
           </label>
           <textarea
             rows={2}
-            className="w-full bg-transparent border-b-2 px-0 py-2.5 text-sm text-[#1a1a1a] placeholder-gray-400 transition-colors focus:outline-none rounded-none border-[#1a1a1a]/20 focus:border-[#1a1a1a]"
-            placeholder="What kind of books belong on this shelf?"
+            className="w-full bg-transparent border-b-2 px-0 py-2.5 text-sm font-serif text-[#1a1a1a] placeholder-gray-400 transition-colors focus:outline-none rounded-none border-[#1a1a1a]/20 focus:border-[#1a1a1a]"
+            placeholder="What kind of books belong in this collection?"
             value={formData.description}
             onChange={(e) => handleChange("description", e.target.value)}
           />
         </div>
 
         <div>
-          <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-2">
+          <label className="block text-[10px] font-serif font-semibold uppercase tracking-widest text-gray-500 mb-2">
             Accent Color Tag
           </label>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2.5">
             {SHELF_COLOR_OPTIONS.map((c) => (
               <button
                 key={c.hex}
                 type="button"
                 onClick={() => handleChange("color", c.hex)}
-                className={`flex items-center gap-2 border px-3 py-1.5 transition-all cursor-pointer ${
+                className={`flex items-center gap-2 border px-3 py-1.5 transition-all cursor-pointer font-serif ${
                   formData.color === c.hex
-                    ? "border-[#1a1a1a] bg-white shadow-sm"
+                    ? "border-[#1a1a1a] bg-white shadow-xs"
                     : "border-[#1a1a1a]/20 bg-transparent text-gray-500 hover:border-[#1a1a1a]"
                 }`}
               >
                 <span
-                  className="h-3 w-3 rounded-full border border-black/20"
+                  className="h-2.5 w-2.5 rounded-full border border-black/10"
                   style={{ backgroundColor: c.hex }}
                 />
-                <span className="text-[10px] font-semibold uppercase tracking-widest text-[#1a1a1a]">{c.name}</span>
+                <span className="text-[10px] font-serif uppercase tracking-widest text-[#1a1a1a]">{c.name}</span>
               </button>
             ))}
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-4 pt-6">
-          <Button type="button" variant="outline" onClick={onClose}>
+        <div className="flex items-center justify-end gap-4 pt-6 font-serif">
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-5 py-2.5 font-serif text-xs uppercase tracking-widest text-gray-400 hover:text-[#1a1a1a] transition-colors cursor-pointer"
+          >
             Cancel
-          </Button>
-          <Button type="submit" isLoading={isSubmitting}>
-            {initialData ? "Save Changes" : "Create Shelf"}
-          </Button>
+          </button>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="px-6 py-2.5 bg-[#1a1a1a] text-[#f5efea] hover:bg-[#7D1920] font-serif text-xs uppercase tracking-widest font-semibold transition-all duration-300 shadow-xs cursor-pointer"
+          >
+            {isSubmitting ? "..." : initialData ? "Save Changes" : "Create Collection"}
+          </button>
         </div>
       </form>
     </Modal>

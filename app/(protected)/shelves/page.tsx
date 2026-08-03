@@ -58,57 +58,54 @@ export default function ShelvesPage() {
   };
 
   return (
-    <div className="space-y-16 mt-8">
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#1a1a1a] pb-6">
+    <div className="space-y-12 mt-6">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-[#1a1a1a]/10">
         <div>
-          <h1 className="text-5xl md:text-7xl font-serif tracking-tight text-[#1a1a1a]">
+          <span className="text-[10px] uppercase tracking-widest text-[#7D1920] font-semibold mb-1 block">Archive</span>
+          <h1 className="text-5xl md:text-6xl font-serif font-light tracking-tight text-[#1a1a1a]">
             Collections
           </h1>
-          <p className="text-lg md:text-xl text-gray-500 mt-4 max-w-lg font-light tracking-wide leading-relaxed">
-            Curated categories organizing your library.
-          </p>
         </div>
-        <div className="flex items-center gap-6 text-sm uppercase tracking-widest font-semibold pb-2">
-          <button
-            onClick={() => {
-              setEditingShelf(null);
-              setIsShelfModalOpen(true);
-            }}
-            className="text-[#1a1a1a] border-b border-[#1a1a1a] pb-0.5 hover:opacity-70 transition-opacity"
-          >
-            + Create Collection
-          </button>
-        </div>
+        <button
+          onClick={() => {
+            setEditingShelf(null);
+            setIsShelfModalOpen(true);
+          }}
+          className="self-start md:self-auto px-5 py-2.5 bg-[#1a1a1a] text-[#f5efea] hover:bg-[#7D1920] text-xs uppercase tracking-widest font-semibold transition-all duration-300 cursor-pointer"
+        >
+          + Create Collection
+        </button>
       </div>
 
       {isLoading ? (
-        <div className="animate-pulse space-y-12 mt-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="w-full h-40 bg-[#1a1a1a]/5" />
-            ))}
-          </div>
-        </div>
-      ) : shelves.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 pt-8">
-          {shelves.map((shelf) => (
-            <ShelfCard
-              key={shelf._id}
-              shelf={shelf}
-              onEdit={handleEditShelf}
-              onDelete={(id) => setDeletingShelfId(id)}
-            />
+        <div className="animate-pulse grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {[1, 2, 3].map((i) => (
+            <div key={i} className="w-full h-48 bg-[#1a1a1a]/5" />
           ))}
         </div>
+      ) : shelves.length > 0 ? (
+        <>
+          <p className="text-[10px] uppercase tracking-widest text-gray-400 font-semibold -mt-4">
+            {shelves.length} {shelves.length === 1 ? "Collection" : "Collections"}
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {shelves.map((shelf) => (
+              <ShelfCard
+                key={shelf._id}
+                shelf={shelf}
+                onEdit={handleEditShelf}
+                onDelete={(id) => setDeletingShelfId(id)}
+              />
+            ))}
+          </div>
+        </>
       ) : (
-        <div className="py-24 flex flex-col items-center justify-center text-center">
+        <div className="py-24 flex flex-col items-center justify-center text-center bg-white/20 border border-dashed border-[#1a1a1a]/10">
           <p className="text-gray-400 text-lg font-light mb-6 font-serif italic">No collections have been created yet.</p>
           <button
-            onClick={() => {
-              setEditingShelf(null);
-              setIsShelfModalOpen(true);
-            }}
-            className="text-sm uppercase tracking-widest text-[#1a1a1a] font-semibold border-b border-[#1a1a1a] pb-1 hover:opacity-70"
+            onClick={() => { setEditingShelf(null); setIsShelfModalOpen(true); }}
+            className="text-xs uppercase tracking-widest text-[#1a1a1a] font-semibold border-b border-[#1a1a1a] pb-1 hover:opacity-70 transition-opacity"
           >
             + Create First Collection
           </button>

@@ -164,8 +164,8 @@ export default function Home() {
       {/* ═══ THE METHOD / PHILOSOPHY SECTION (Light) ═══ */}
       <section className="bg-[#fcfbf9] text-[#1a1a1a] py-36 px-8 md:px-12 lg:px-16 border-b border-[#1a1a1a]/10 relative overflow-hidden">
         <div className="w-full">
-          <p className="font-serif text-[10px] tracking-[0.4em] uppercase text-[#7D1920] text-center mb-4 reveal">The Philosophy</p>
-          <h2 className="font-serif text-5xl sm:text-6xl font-light text-center leading-tight tracking-tight mb-28 reveal">
+          <p className="font-serif text-xs tracking-[0.3em] uppercase text-[#7D1920] text-center mb-4 reveal">The Philosophy</p>
+          <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-center leading-tight tracking-tight mb-20 md:mb-28 reveal">
             How ShelfSpace Works
           </h2>
 
@@ -195,8 +195,7 @@ export default function Home() {
                   idx !== 2 ? 'border-b md:border-b-0 border-[#1a1a1a]/10' : ''
                 }`}
               >
-                <span className="font-serif text-xs text-[#7D1920] tracking-widest mb-6 block font-light">{step.num}</span>
-                <h3 className="font-editorial-italic text-3xl text-[#1a1a1a] mb-6">{step.title}</h3>
+                <h3 className="font-serif text-3xl font-light italic text-[#1a1a1a] mb-6">{step.title}</h3>
                 <p className="font-serif text-sm sm:text-[15px] text-[#1a1a1a]/60 leading-relaxed max-w-xs">{step.desc}</p>
               </div>
             ))}
@@ -351,14 +350,14 @@ export default function Home() {
             <div className="absolute top-[-30px] left-[50%] -translate-x-[65%] font-signature text-[#7D1920] text-7xl tracking-wider select-none rotate-[-12deg] z-10">
               shelfspace.
             </div>
-            
-            <h2 className="font-serif text-5xl sm:text-7xl text-[#1a1a1a] font-normal leading-[1.05] tracking-tight max-w-4xl relative z-20">
+
+            <h2 className="font-serif text-5xl sm:text-7xl text-[#1a1a1a] font-normal leading-[1.08] tracking-tight max-w-4xl relative z-20">
               Your reading life, <br />
               beautifully organized.
             </h2>
           </div>
 
-          <p className="font-serif text-[15px] sm:text-base text-[#1a1a1a]/80 max-w-xl mt-8 leading-relaxed font-light">
+          <p className="font-sans text-base sm:text-lg text-[#1a1a1a]/70 max-w-xl mt-8 leading-relaxed font-light">
             Presenting a novel way to curate your shelves, shelfspace covers topics ranging from reading tracking and library management to discovery and collection sharing.
           </p>
 
@@ -375,12 +374,12 @@ export default function Home() {
         <div className="w-full">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-24 gap-8">
             <div className="max-w-xl">
-              <p className="font-serif text-[10px] tracking-[0.4em] uppercase text-[#7D1920] mb-4 reveal">Volume I — Curations</p>
-              <h2 className="font-serif text-5xl sm:text-6xl font-light leading-tight tracking-tight reveal">
+              <p className="font-serif text-xs tracking-[0.3em] uppercase text-[#7D1920] mb-4 reveal">Volume I — Curations</p>
+              <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-light leading-tight tracking-tight reveal">
                 Curated shelves, <br />built by readers.
               </h2>
             </div>
-            <p className="font-serif text-sm sm:text-base text-white/50 max-w-sm leading-relaxed reveal">
+            <p className="font-serif text-base text-white/50 max-w-sm leading-relaxed reveal">
               Explore user-curated shelves designed around moods, eras, and personal reflections. More than categories—these are digital bookshelves styled with intention.
             </p>
           </div>
@@ -405,16 +404,16 @@ export default function Home() {
             ].map((shelf, idx) => (
               <div key={shelf.title} className="reveal flex flex-col justify-between h-full group">
                 <div>
-                  <h3 className="font-editorial-italic text-3xl text-white/95 mb-6 group-hover:text-[#7D1920] transition-colors duration-300">
+                  <h3 className="font-serif text-3xl font-light italic text-white/95 mb-6 group-hover:text-[#7D1920] transition-colors duration-300">
                     {shelf.title}
                   </h3>
-                  <p className="font-serif text-sm text-white/40 leading-relaxed mb-10">{shelf.desc}</p>
+                  <p className="font-serif text-sm sm:text-base text-white/50 leading-relaxed mb-10">{shelf.desc}</p>
                 </div>
                 <div className="border-t border-white/5 pt-6">
-                  <span className="font-serif text-[10px] tracking-[0.2em] uppercase text-[#7D1920] block mb-3">Featured Titles</span>
+                  <span className="font-serif text-xs tracking-[0.2em] uppercase text-[#7D1920] block mb-3">Featured Titles</span>
                   <ul className="flex flex-col gap-1.5">
                     {shelf.books.map(b => (
-                      <li key={b} className="font-serif text-sm text-white/70 italic hover:text-white transition-colors cursor-pointer">{b}</li>
+                      <li key={b} className="font-serif text-sm sm:text-base text-white/70 hover:text-white transition-colors cursor-pointer">{b}</li>
                     ))}
                   </ul>
                 </div>
@@ -430,14 +429,14 @@ export default function Home() {
           {/* Top section with columns */}
           <div className="grid grid-cols-2 md:grid-cols-5 gap-12 mb-20 text-left">
             <div className="flex flex-col gap-4">
-              <span className="font-signature text-4xl text-[#7D1920]">shelfspace.</span>
-              <p className="font-serif text-xs text-[#1a1a1a]/60 leading-relaxed max-w-[200px]">
+              <span className="font-editorial-italic text-3xl text-[#7D1920]">shelfspace.</span>
+              <p className="font-serif text-sm text-[#1a1a1a]/60 leading-relaxed max-w-[200px]">
                 A digital reading journal for the modern collector of thoughts and stories.
               </p>
             </div>
             
             <div>
-              <span className="font-serif text-[10px] tracking-[0.2em] uppercase text-[#7D1920] block mb-6 font-medium">Navigation</span>
+              <span className="font-serif text-xs tracking-[0.2em] uppercase text-[#7D1920] block mb-6 font-medium">Navigation</span>
               <ul className="flex flex-col gap-3 font-serif text-sm text-[#1a1a1a]/70">
                 <li><Link href="#about" className="hover:text-[#1a1a1a] hover:underline underline-offset-4">About</Link></li>
                 <li><Link href={ROUTES.LOGIN} className="hover:text-[#1a1a1a] hover:underline underline-offset-4">Sign In</Link></li>
@@ -446,7 +445,7 @@ export default function Home() {
             </div>
 
             <div>
-              <span className="font-serif text-[10px] tracking-[0.2em] uppercase text-[#7D1920] block mb-6 font-medium">Discover</span>
+              <span className="font-serif text-xs tracking-[0.2em] uppercase text-[#7D1920] block mb-6 font-medium">Discover</span>
               <ul className="flex flex-col gap-3 font-serif text-sm text-[#1a1a1a]/70">
                 <li className="cursor-pointer hover:text-[#1a1a1a] hover:underline underline-offset-4">Latest Additions</li>
                 <li className="cursor-pointer hover:text-[#1a1a1a] hover:underline underline-offset-4">Popular Shelves</li>
@@ -455,7 +454,7 @@ export default function Home() {
             </div>
 
             <div>
-              <span className="font-serif text-[10px] tracking-[0.2em] uppercase text-[#7D1920] block mb-6 font-medium">Philosophy</span>
+              <span className="font-serif text-xs tracking-[0.2em] uppercase text-[#7D1920] block mb-6 font-medium">Philosophy</span>
               <ul className="flex flex-col gap-3 font-serif text-sm text-[#1a1a1a]/70">
                 <li className="italic">I. Log with Intention</li>
                 <li className="italic">II. Reflect in Silence</li>
@@ -464,7 +463,7 @@ export default function Home() {
             </div>
 
             <div>
-              <span className="font-serif text-[10px] tracking-[0.2em] uppercase text-[#7D1920] block mb-6 font-medium">Collections</span>
+              <span className="font-serif text-xs tracking-[0.2em] uppercase text-[#7D1920] block mb-6 font-medium">Collections</span>
               <ul className="flex flex-col gap-3 font-serif text-sm text-[#1a1a1a]/70">
                 <li className="cursor-pointer hover:text-[#1a1a1a] hover:underline underline-offset-4">Aesthetics of Solitude</li>
                 <li className="cursor-pointer hover:text-[#1a1a1a] hover:underline underline-offset-4">Midnight Reflections</li>
@@ -479,10 +478,10 @@ export default function Home() {
               shelfspace.
             </span>
             <div className="flex flex-col items-center md:items-end gap-2">
-              <span className="font-serif text-[10px] tracking-[0.15em] uppercase text-[#1a1a1a]/40">
+              <span className="font-serif text-xs tracking-[0.15em] uppercase text-[#1a1a1a]/50">
                 © {new Date().getFullYear()} ShelfSpace. All rights reserved.
               </span>
-              <span className="font-serif text-[9px] text-[#1a1a1a]/30 italic">
+              <span className="font-serif text-xs text-[#1a1a1a]/40 italic">
                 Designed for those who dream in pages.
               </span>
             </div>

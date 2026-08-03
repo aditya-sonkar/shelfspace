@@ -81,7 +81,7 @@ export default function RegisterPage() {
           
           <div className="text-center mb-10">
             <Link href={ROUTES.HOME} className="inline-flex items-center gap-2 group mb-6">
-              <span className="font-signature text-5xl tracking-normal text-white/90 group-hover:text-white transition-colors">
+              <span className="font-editorial-italic text-4xl tracking-tight text-white/90 group-hover:text-white transition-colors">
                 shelfspace.
               </span>
             </Link>

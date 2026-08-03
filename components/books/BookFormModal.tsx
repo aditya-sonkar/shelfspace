@@ -128,17 +128,17 @@ export const BookFormModal: React.FC<BookFormModalProps> = ({
   };
 
   const shelfSelectOptions = [
-    { label: "NO SHELF ASSIGNED", value: "" },
-    ...shelves.map((s) => ({ label: s.name.toUpperCase(), value: s._id })),
+    { label: "Unassigned", value: "" },
+    ...shelves.map((s) => ({ label: s.name, value: s._id })),
   ];
 
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={initialData ? "EDIT EDITION" : "ADD NEW EDITION"}
+      title={initialData ? "Edit Edition" : "Add New Edition"}
     >
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6 font-serif">
         {apiError && (
           <div className="border-l-2 border-red-700 bg-red-50 p-4 text-sm text-red-700 font-medium">
             {apiError}
@@ -172,7 +172,7 @@ export const BookFormModal: React.FC<BookFormModalProps> = ({
           <Select
             label="Reading Status"
             options={BOOK_STATUS_OPTIONS.map((s) => ({
-              label: s.label.toUpperCase(),
+              label: s.label,
               value: s.value,
             }))}
             value={formData.status}
@@ -182,14 +182,14 @@ export const BookFormModal: React.FC<BookFormModalProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <Select
-            label="Assign Shelf"
+            label="Assign Collection"
             options={shelfSelectOptions}
             value={formData.shelfId}
             onChange={(e) => handleChange("shelfId", e.target.value)}
           />
 
           <div>
-            <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-2">
+            <label className="block text-[10px] font-serif font-semibold uppercase tracking-widest text-gray-500 mb-2">
               Star Rating
             </label>
             <div className="pt-1">
@@ -211,12 +211,12 @@ export const BookFormModal: React.FC<BookFormModalProps> = ({
         />
 
         <div>
-          <label className="block text-[10px] font-semibold uppercase tracking-widest text-gray-500 mb-2">
+          <label className="block text-[10px] font-serif font-semibold uppercase tracking-widest text-gray-500 mb-2">
             Summary / Notes (Optional)
           </label>
           <textarea
             rows={3}
-            className="w-full bg-transparent border-b-2 px-0 py-2.5 text-sm text-[#1a1a1a] placeholder-gray-400 transition-colors focus:outline-none rounded-none border-[#1a1a1a]/20 focus:border-[#1a1a1a]"
+            className="w-full bg-transparent border-b-2 px-0 py-2.5 text-sm font-serif text-[#1a1a1a] placeholder-gray-400 transition-colors focus:outline-none rounded-none border-[#1a1a1a]/20 focus:border-[#1a1a1a]"
             placeholder="Brief summary or personal notes..."
             value={formData.description}
             onChange={(e) => handleChange("description", e.target.value)}
@@ -224,12 +224,20 @@ export const BookFormModal: React.FC<BookFormModalProps> = ({
         </div>
 
         <div className="flex items-center justify-end gap-4 pt-6">
-          <Button type="button" variant="outline" onClick={onClose}>
+          <button
+            type="button"
+            onClick={onClose}
+            className="px-5 py-2.5 font-serif text-xs uppercase tracking-widest text-gray-400 hover:text-[#1a1a1a] transition-colors cursor-pointer"
+          >
             Cancel
-          </Button>
-          <Button type="submit" isLoading={isSubmitting}>
-            {initialData ? "Save Changes" : "Add Edition"}
-          </Button>
+          </button>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="px-6 py-2.5 bg-[#1a1a1a] text-[#f5efea] hover:bg-[#7D1920] font-serif text-xs uppercase tracking-widest font-semibold transition-all duration-300 shadow-xs cursor-pointer"
+          >
+            {isSubmitting ? "..." : initialData ? "Save Changes" : "Add Edition"}
+          </button>
         </div>
       </form>
     </Modal>

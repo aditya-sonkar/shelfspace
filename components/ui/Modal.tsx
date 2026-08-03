@@ -35,7 +35,7 @@ export const Modal: React.FC<ModalProps> = ({
         className="fixed inset-0 bg-[#111111]/60 backdrop-blur-xs transition-opacity"
         onClick={onClose}
       />
-      <div className="relative z-10 w-full max-w-lg bg-[#fcfbf9] p-8 sm:p-10 shadow-2xl rounded-2xl flex flex-col max-h-[85vh] border border-[#1a1a1a]/5">
+      <div className="relative z-10 w-full max-w-lg bg-[#fcfbf9] p-8 sm:p-10 shadow-2xl rounded-2xl flex flex-col max-h-[85vh] border border-[#1a1a1a]/5 font-serif">
         <div className="flex items-center justify-between border-b border-[#1a1a1a]/10 pb-6 shrink-0">
           {title && (
             <h3 className="font-serif text-3xl font-light text-[#1a1a1a] tracking-tight">
@@ -61,7 +61,7 @@ export const Modal: React.FC<ModalProps> = ({
             </svg>
           </button>
         </div>
-        <div className="mt-6 overflow-y-auto pr-2 flex-1 scrollbar-thin">
+        <div className="mt-6 overflow-y-auto pr-2 flex-1 scrollbar-thin font-serif">
           {children}
         </div>
       </div>

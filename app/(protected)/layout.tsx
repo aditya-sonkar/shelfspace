@@ -23,9 +23,9 @@ export default async function ProtectedLayout({
   const userPayload = await getUserFromCookies();
 
   return (
-    <div className="min-h-screen bg-[#f5efea] text-[#1a1a1a] font-sans flex flex-col selection:bg-[#1a1a1a] selection:text-[#f5efea]">
+    <div className="min-h-screen bg-[#f5efea] text-[#1a1a1a] font-serif flex flex-col selection:bg-[#1a1a1a] selection:text-[#f5efea]">
       <TopNav user={userPayload ? { name: userPayload.name, email: userPayload.email } : undefined} />
-      <main className="flex-1 w-full max-w-7xl mx-auto p-8 pb-24 md:pb-12 lg:p-12">
+      <main className="flex-1 w-full max-w-7xl mx-auto p-8 pb-24 md:pb-12 lg:p-12 font-serif">
         <PageTransition>{children}</PageTransition>
       </main>
     </div>

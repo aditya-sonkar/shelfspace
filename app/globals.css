@@ -1,28 +1,36 @@
-@import url('https://fonts.googleapis.com/css2?family=Mr+De+Haviland&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Mr+De+Haviland&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap');
 @import "tailwindcss";
 
 @font-face {
   font-family: 'Saol';
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
   src: url("/fonts/SaolDisplay-Regular.woff2") format("woff2");
 }
 
 @font-face {
   font-family: 'Saol-It';
+  font-style: italic;
+  font-weight: 400;
   font-display: swap;
   src: url("/fonts/SaolDisplay-RegularItalic.woff2") format("woff2");
 }
 
 @font-face {
   font-family: 'Founders';
+  font-style: normal;
+  font-weight: 300;
   font-display: swap;
   src: url("/fonts/Founders-Grotesk-Light.woff2") format("woff2");
 }
 
 @theme {
-  --font-sans: 'Founders', sans-serif;
+  --font-sans: 'Founders', 'Plus Jakarta Sans', sans-serif;
   --font-serif: 'Saol', serif;
-}:root {
+}
+
+:root {
   --background: #f5efea;
   --foreground: #111111;
   --accent-burgundy: #7d1920;

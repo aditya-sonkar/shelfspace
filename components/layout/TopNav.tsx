@@ -40,9 +40,9 @@ export const TopNav: React.FC<TopNavProps> = ({ user }) => {
     <>
       <header className="w-full border-b border-[#e8e2db]">
       <div className="max-w-7xl mx-auto px-8 lg:px-12 flex items-center justify-between h-24">
-        <Link href={ROUTES.DASHBOARD} className="flex items-center gap-2">
-          <span className="font-serif italic font-bold text-3xl tracking-tight text-[#1a1a1a]">
-            ShelfSpace.
+        <Link href={ROUTES.DASHBOARD} className="flex items-center gap-2 group">
+          <span className="font-editorial-italic text-3xl tracking-tight text-[#1a1a1a] transition-opacity group-hover:opacity-70">
+            shelfspace.
           </span>
         </Link>
 
@@ -54,9 +54,9 @@ export const TopNav: React.FC<TopNavProps> = ({ user }) => {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`text-sm tracking-wide transition-colors ${
+                className={`font-serif text-sm tracking-wide transition-colors ${
                   isActive
-                    ? "font-semibold text-[#1a1a1a] border-b border-[#1a1a1a] pb-1"
+                    ? "text-[#1a1a1a] border-b border-[#1a1a1a] pb-0.5"
                     : "text-gray-500 hover:text-[#1a1a1a]"
                 }`}
               >
@@ -68,14 +68,14 @@ export const TopNav: React.FC<TopNavProps> = ({ user }) => {
 
         <div className="flex items-center gap-6">
           {user?.name && (
-            <span className="text-sm text-gray-500 font-medium hidden sm:block">
+            <span className="font-serif text-sm text-gray-500 hidden sm:block">
               {user.name}
             </span>
           )}
           <button
             onClick={handleLogout}
             disabled={isLoggingOut}
-            className="text-xs uppercase tracking-widest font-semibold text-gray-400 hover:text-[#1a1a1a] transition-colors"
+            className="font-serif text-sm text-gray-400 hover:text-[#1a1a1a] transition-colors"
           >
             {isLoggingOut ? "..." : "Sign out"}
           </button>
@@ -84,7 +84,7 @@ export const TopNav: React.FC<TopNavProps> = ({ user }) => {
     </header>
 
     {/* Sticky Bottom Nav Bar for Mobile Devices */}
-    <nav className="fixed bottom-0 left-0 right-0 bg-[#f5efea]/95 backdrop-blur-md border-t border-[#e8e2db]/80 h-16 flex items-center justify-around z-40 md:hidden px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.03)]">
+    <nav className="fixed bottom-0 left-0 right-0 bg-[#f5efea]/95 backdrop-blur-md border-t border-[#e8e2db]/80 h-16 flex items-center justify-around z-40 md:hidden px-4 shadow-[0_-4px_16px_rgba(0,0,0,0.03)] font-serif">
       {navItems.map((item) => {
         const isActive =
           pathname === item.href || (item.href !== ROUTES.DASHBOARD && pathname.startsWith(item.href));
@@ -92,7 +92,7 @@ export const TopNav: React.FC<TopNavProps> = ({ user }) => {
           <Link
             key={item.name}
             href={item.href}
-            className={`flex flex-col items-center justify-center flex-1 h-full text-[9px] uppercase tracking-widest font-semibold transition-colors ${
+            className={`flex flex-col items-center justify-center flex-1 h-full font-serif text-xs tracking-wide transition-colors ${
               isActive ? "text-[#7D1920]" : "text-gray-400 hover:text-[#1a1a1a]"
             }`}
           >

@@ -57,61 +57,78 @@ export default function DashboardPage() {
   const completedBooks = data?.recentBooks?.filter(b => b.status === 'completed') || [];
 
   return (
-    <div className="space-y-16 mt-8">
+    <div className="space-y-12 mt-6">
       
       {/* Header Section */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#1a1a1a] pb-6">
-        <div>
-          <h1 className="text-5xl md:text-7xl font-serif tracking-tight text-[#1a1a1a]">
-            Discover
-          </h1>
-          <p className="text-lg md:text-xl text-gray-500 mt-4 max-w-lg font-light tracking-wide leading-relaxed">
-            Welcome back, <span className="font-medium text-[#1a1a1a]">{data?.user?.name || "User"}</span>. A curated view of your ongoing literary journey.
-          </p>
+      <div className="flex flex-col gap-6 pb-8 border-b border-[#1a1a1a]/10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span className="text-[10px] uppercase tracking-widest text-[#7D1920] font-semibold mb-1 block">Overview</span>
+            <h1 className="text-5xl md:text-6xl font-serif font-light tracking-tight text-[#1a1a1a]">
+              Discover
+            </h1>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <button 
+              onClick={() => setIsShelfModalOpen(true)} 
+              className="px-5 py-2.5 border border-[#1a1a1a]/10 hover:border-[#1a1a1a] text-xs uppercase tracking-widest font-semibold text-gray-600 hover:text-[#1a1a1a] transition-all duration-300 cursor-pointer"
+            >
+              + Collection
+            </button>
+            <button 
+              onClick={() => setIsBookModalOpen(true)} 
+              className="px-5 py-2.5 bg-[#1a1a1a] text-[#f5efea] hover:bg-[#7D1920] text-xs uppercase tracking-widest font-semibold transition-all duration-300 cursor-pointer shadow-xs"
+            >
+              + Add Book
+            </button>
+          </div>
         </div>
         
-        <div className="flex items-center gap-6 text-sm uppercase tracking-widest font-semibold pb-2">
-          <button onClick={() => setIsShelfModalOpen(true)} className="text-gray-400 hover:text-[#1a1a1a] transition-colors border-b border-transparent hover:border-[#1a1a1a] pb-0.5">
-            + Collection
-          </button>
-          <button onClick={() => setIsBookModalOpen(true)} className="text-[#1a1a1a] border-b border-[#1a1a1a] pb-0.5 hover:opacity-70 transition-opacity">
-            + Add Book
-          </button>
+        <div className="max-w-3xl bg-white/30 border border-[#1a1a1a]/5 p-6 md:p-8 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-[radial-gradient(ellipse_at_top_right,rgba(125,25,32,0.08),transparent_70%)] pointer-events-none" />
+          <p className="text-base md:text-lg text-gray-700 font-light tracking-wide leading-relaxed font-serif italic">
+            "Welcome back, <span className="font-semibold not-italic text-[#1a1a1a]">{data?.user?.name || "User"}</span>. A curated view of your ongoing literary journey."
+          </p>
         </div>
       </div>
 
       {isLoading ? (
         <div className="animate-pulse space-y-12">
-          <div className="h-px w-full bg-[#1a1a1a]/10" />
-          <div className="flex gap-8">
-            <div className="w-64 h-96 bg-[#1a1a1a]/5" />
-            <div className="w-64 h-96 bg-[#1a1a1a]/5" />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div className="h-32 bg-[#1a1a1a]/5" />
+            <div className="h-32 bg-[#1a1a1a]/5" />
+            <div className="h-32 bg-[#1a1a1a]/5" />
           </div>
+          <div className="h-96 bg-[#1a1a1a]/5" />
         </div>
       ) : (
         <>
-          {/* Editorial Metric Bar */}
-          <div className="flex flex-wrap gap-12 md:gap-24">
-            <div>
-              <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Total Library</span>
-              <span className="font-serif text-5xl text-[#1a1a1a]">{data?.stats?.totalBooks || 0}</span>
+          {/* Editorial Metric Cards */}
+          <div className="grid grid-cols-3 gap-3 sm:gap-6">
+            <div className="group flex flex-col p-4 sm:p-8 border border-[#1a1a1a]/10 bg-white/40 transition-all duration-500 hover:bg-white hover:border-[#1a1a1a]/20 hover:shadow-md">
+              <span className="block text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-400 mb-auto pb-2 sm:pb-4 font-semibold">Total Library</span>
+              <span className="font-serif text-3xl sm:text-5xl font-normal text-[#1a1a1a] transition-transform duration-500 group-hover:scale-[1.03] inline-block origin-left">{data?.stats?.totalBooks || 0}</span>
             </div>
-            <div>
-              <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Reading Now</span>
-              <span className="font-serif text-5xl text-[#1a1a1a]">{data?.stats?.reading || 0}</span>
+            <div className="group flex flex-col p-4 sm:p-8 border border-[#1a1a1a]/10 bg-white/40 transition-all duration-500 hover:bg-white hover:border-[#1a1a1a]/20 hover:shadow-md">
+              <span className="block text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-400 mb-auto pb-2 sm:pb-4 font-semibold">Reading Now</span>
+              <span className="font-serif text-3xl sm:text-5xl font-normal text-[#1a1a1a] transition-transform duration-500 group-hover:scale-[1.03] inline-block origin-left">{data?.stats?.reading || 0}</span>
             </div>
-            <div>
-              <span className="block text-xs uppercase tracking-widest text-gray-400 mb-2">Completed</span>
-              <span className="font-serif text-5xl text-[#1a1a1a]">{data?.stats?.completed || 0}</span>
+            <div className="group flex flex-col p-4 sm:p-8 border border-[#1a1a1a]/10 bg-white/40 transition-all duration-500 hover:bg-white hover:border-[#1a1a1a]/20 hover:shadow-md">
+              <span className="block text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-400 mb-auto pb-2 sm:pb-4 font-semibold">Completed</span>
+              <span className="font-serif text-3xl sm:text-5xl font-normal text-[#1a1a1a] transition-transform duration-500 group-hover:scale-[1.03] inline-block origin-left">{data?.stats?.completed || 0}</span>
             </div>
           </div>
             
           {/* Recently Added Collection */}
-          <div className="pt-12 space-y-8 border-t border-[#1a1a1a]/10">
+          <div className="pt-8 space-y-8 border-t border-[#1a1a1a]/10">
             <div className="flex items-center justify-between">
-              <h2 className="text-3xl font-serif text-[#1a1a1a]">
-                Recent Additions
-              </h2>
+              <div>
+                <span className="text-[10px] uppercase tracking-widest text-[#7D1920] font-semibold mb-1 block">Chronicle</span>
+                <h2 className="font-editorial-italic text-2xl text-[#1a1a1a]">
+                  Recent Additions
+                </h2>
+              </div>
               <Link href={ROUTES.BOOKS} className="text-xs uppercase tracking-widest text-gray-500 hover:text-[#1a1a1a] transition-colors border-b border-gray-300 pb-0.5">
                 View Index
               </Link>
@@ -124,9 +141,9 @@ export default function DashboardPage() {
                 ))}
               </div>
             ) : (
-              <div className="py-24 flex flex-col items-center justify-center text-center">
+              <div className="py-24 flex flex-col items-center justify-center text-center bg-white/20 border border-dashed border-[#1a1a1a]/10">
                 <p className="text-gray-400 text-lg font-light mb-6 font-serif italic">Your library remains a blank page.</p>
-                <button onClick={() => setIsBookModalOpen(true)} className="text-sm uppercase tracking-widest text-[#1a1a1a] font-semibold border-b border-[#1a1a1a] pb-1">
+                <button onClick={() => setIsBookModalOpen(true)} className="text-xs uppercase tracking-widest text-[#1a1a1a] font-semibold border-b border-[#1a1a1a] pb-1 hover:opacity-75 transition-opacity">
                   Add Your First Book
                 </button>
               </div>

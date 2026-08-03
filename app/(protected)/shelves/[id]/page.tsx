@@ -101,69 +101,77 @@ export default function ShelfDetailPage({
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-10 mt-6 font-serif">
       <Link
         href={ROUTES.SHELVES}
-        className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-[#6C6C6C] hover:text-[#111111] transition-colors"
+        className="inline-flex items-center gap-2 font-serif text-sm text-gray-400 hover:text-[#1a1a1a] transition-colors group"
       >
-        ← Return to Shelves
+        <span className="transition-transform group-hover:-translate-x-1 duration-300">←</span>
+        <span>Collections</span>
       </Link>
 
-      <div className="relative border border-[#111111] bg-[#ECE9E4] p-6 sm:p-8">
+      {/* Collection Header Banner */}
+      <div className="relative bg-white/40 border border-[#1a1a1a]/10 p-6 sm:p-10 overflow-hidden">
         <div
           className="absolute top-0 left-0 right-0 h-1"
           style={{ backgroundColor: shelf.color || "#7D1920" }}
         />
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pt-2">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-2">
           <div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 mb-2">
               <span
-                className="h-3.5 w-3.5 rounded-full border border-[#111111]"
+                className="w-3 h-3 rounded-full shrink-0 shadow-xs"
                 style={{ backgroundColor: shelf.color || "#7D1920" }}
               />
-              <h1 className="font-serif-heading text-3xl sm:text-4xl font-bold uppercase tracking-tight text-[#111111]">
-                {shelf.name}
-              </h1>
+              <span className="text-[10px] uppercase tracking-widest text-[#7D1920] font-semibold">
+                Collection Archive
+              </span>
             </div>
-            <p className="mt-2 font-mono text-xs text-[#6C6C6C]">
-              {shelf.description || "No description provided for this shelf."}
+            <h1 className="font-serif font-light text-4xl sm:text-5xl tracking-tight text-[#1a1a1a]">
+              {shelf.name}
+            </h1>
+            <p className="mt-3 font-serif text-sm text-gray-500 font-light max-w-xl leading-relaxed">
+              {shelf.description || "No description recorded for this collection."}
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            <Button
-              variant="outline"
-              size="sm"
+          <div className="flex items-center gap-4 shrink-0">
+            <button
               onClick={() => setIsEditShelfModalOpen(true)}
+              className="px-4 py-2 border border-[#1a1a1a]/15 text-xs uppercase tracking-widest font-semibold text-gray-600 hover:text-[#1a1a1a] hover:border-[#1a1a1a] transition-all duration-300 cursor-pointer"
             >
-              Edit Shelf
-            </Button>
-            <Button
-              size="sm"
+              Edit Collection
+            </button>
+            <button
               onClick={() => {
                 setEditingBook(null);
                 setIsBookModalOpen(true);
               }}
+              className="px-5 py-2.5 bg-[#1a1a1a] text-[#f5efea] hover:bg-[#7D1920] text-xs uppercase tracking-widest font-semibold transition-all duration-300 cursor-pointer shadow-xs"
             >
-              + Add Book Here
-            </Button>
+              + Add Book
+            </button>
           </div>
         </div>
       </div>
 
-      <div className="space-y-4">
-        <div className="flex items-center justify-between border-b border-[#D8D4CD] pb-2">
-          <span className="font-editorial-italic text-xl font-bold text-[#7D1920]">
-            shelf contents
-          </span>
-          <span className="font-mono text-xs uppercase tracking-widest text-[#111111] font-bold">
-            {books.length} {books.length === 1 ? "EDITION" : "EDITIONS"}
+      {/* Shelf Contents */}
+      <div className="space-y-6 pt-4">
+        <div className="flex items-center justify-between pb-4 border-b border-[#1a1a1a]/10">
+          <div>
+            <span className="text-[10px] uppercase tracking-widest text-[#7D1920] font-semibold block mb-0.5">Contents</span>
+            <h2 className="font-editorial-italic text-2xl text-[#1a1a1a]">
+              Collection Editions
+            </h2>
+          </div>
+          <span className="font-serif text-xs text-gray-400 tabular-nums font-medium">
+            {books.length} {books.length === 1 ? "Edition" : "Editions"}
           </span>
         </div>
 
         {books.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-x-6 gap-y-12">
             {books.map((book) => (
               <BookCard
                 key={book._id}
@@ -172,25 +180,19 @@ export default function ShelfDetailPage({
             ))}
           </div>
         ) : (
-          <div className="flex flex-col items-center justify-center border border-dashed border-[#111111] bg-[#ECE9E4] p-12 text-center">
-            <span className="font-editorial-italic text-3xl font-bold text-[#7D1920] mb-2">
-              empty shelf
-            </span>
-            <h3 className="font-serif-heading text-xl font-bold uppercase tracking-tight text-[#111111]">
-              THIS SHELF HAS NO BOOKS
-            </h3>
-            <p className="mt-2 font-mono text-xs text-[#6C6C6C] max-w-sm">
-              Add books directly to this shelf when adding or editing a book entry.
+          <div className="py-24 flex flex-col items-center justify-center text-center bg-white/20 border border-dashed border-[#1a1a1a]/10">
+            <p className="text-gray-400 text-lg font-light mb-6 font-serif italic">
+              This collection contains no editions yet.
             </p>
-            <Button
-              className="mt-6"
+            <button
               onClick={() => {
                 setEditingBook(null);
                 setIsBookModalOpen(true);
               }}
+              className="text-xs uppercase tracking-widest text-[#1a1a1a] font-semibold border-b border-[#1a1a1a] pb-1 hover:opacity-75 transition-opacity"
             >
-              + Add Book to Shelf
-            </Button>
+              Add First Book Here
+            </button>
           </div>
         )}
       </div>
