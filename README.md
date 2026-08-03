@@ -9,7 +9,7 @@
 ![Vercel](https://img.shields.io/badge/Vercel-Deployment-black?style=flat-square&logo=vercel)
 ![License MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
 
-ShelfSpace is a minimalist, editorial-style library logger and digital bookshelf curation tool. Designed for readers who appreciate intention and visual aesthetics, it offers a tranquil environment to log what you read, reflect on your pages, and design your digital bookshelves with editorial curation.
+ShelfSpace is a minimalist, editorial-style personal book manager, library logger, and digital bookshelf curation tool. Designed for readers who appreciate intention and visual aesthetics, it offers a tranquil environment to log what you read, reflect on your pages, and design your digital bookshelves with editorial curation.
 
 ## Key Features
 
