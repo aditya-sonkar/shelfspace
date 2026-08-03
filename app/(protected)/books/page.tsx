@@ -175,8 +175,6 @@ export default function BooksPage() {
             <BookCard
               key={book._id}
               book={book}
-              onEdit={handleEditBook}
-              onDelete={(id) => setDeletingBookId(id)}
             />
           ))}
         </div>

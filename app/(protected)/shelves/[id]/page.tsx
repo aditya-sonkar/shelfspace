@@ -168,11 +168,6 @@ export default function ShelfDetailPage({
               <BookCard
                 key={book._id}
                 book={book}
-                onEdit={(b) => {
-                  setEditingBook(b);
-                  setIsBookModalOpen(true);
-                }}
-                onDelete={(bId) => setDeletingBookId(bId)}
               />
             ))}
           </div>
