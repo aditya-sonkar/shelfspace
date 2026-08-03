@@ -67,10 +67,9 @@ export default function Home() {
 
         {/* Background — fixed parallax */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat bg-scroll md:bg-fixed"
           style={{
             backgroundImage: `url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=2600&auto=format&fit=crop')`,
-            backgroundAttachment: "fixed",
           }}
         />
 
